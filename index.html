@@ -93,6 +93,23 @@ main{padding-bottom:4rem}
 .entrada{color:var(--muted); font-size:1.05rem}
 .pf-boton{display:inline-block; padding:.6rem 1.1rem; border-radius:999px; background:var(--hero-bg); color:#fff; font-weight:600; text-decoration:none; box-shadow:inset 0 0 0 1px rgba(191,227,224,.5)}
 .pf-boton:hover{filter:brightness(1.15)}
+/* ---------- Concepto y fases ---------- */
+.concepto{display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); gap:.8rem; align-items:stretch; margin:1rem 0}
+.concepto-rasgos{display:grid; gap:.6rem}
+.concepto-rasgos .ficha{display:flex; gap:.7rem; align-items:flex-start; margin:0}
+.fases-pmi{list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.6rem; counter-reset:fase}
+.fases-pmi li{position:relative; border:1px solid var(--line); border-radius:12px; padding:2.4rem .8rem .8rem; background:var(--surface); font-size:.9rem}
+.fases-pmi li::before{counter-increment:fase; content:counter(fase); position:absolute; top:.7rem; left:.8rem; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--hero-bg); color:var(--hero-ink); display:grid; place-items:center; font-weight:700; font-size:.85rem}
+.fases-pmi li b{display:block; margin-bottom:.15rem}
+.fases-pmi li small{display:block; color:var(--muted); margin-bottom:.4rem}
+.fases-pmi li.continua{border-style:dashed}
+.podcasts{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:.8rem; margin-top:1rem}
+.podcasts .ficha h4{margin:.2rem 0 .3rem}
+.podcasts .ep{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+@media (max-width:760px){
+  .concepto{grid-template-columns:1fr}
+  .fases-pmi{grid-template-columns:1fr}
+}
 /* ---------- Marco Lógico (EML) ---------- */
 .fase-eml{margin:2.4rem 0 .4rem; padding:.55rem .9rem; border-radius:10px; background:var(--hero-bg); color:var(--hero-ink); font-size:1.05rem; letter-spacing:.02em}
 .arbol{display:grid; gap:.35rem; margin:1rem 0}
@@ -509,13 +526,13 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
       <a href="#caso">Inicio</a>
       <a href="#empresa">Empresa</a>
       <a href="#diagnostico">Diagnóstico</a>
-      <a href="#habilidades">Habilidades técnicas y blandas</a>
+      <a href="#habilidades">Habilidades</a>
       <a href="#soporte">Soporte técnico</a>
       <a href="#proyecto">Proyecto</a>
-      <a href="#portafolio">Portafolio digital</a>
-      <a href="#marco">Marco teórico</a>
-      <a href="#eml">Marco Lógico</a>
-      <a href="#entregas">Entregas</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#eml">EML</a>
+      <a href="#podcast">Podcast</a>
+      <a href="#especificaciones">Especificaciones técnicas</a>
     </nav>
   </div>
 </header>
@@ -580,6 +597,18 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
         <p>Su propósito es que recrearse sea accesible y económico, y que cada viaje aproveche los recursos y servicios de la región que se visita. Empezó en Caracas y creció hasta abrir tres sucursales en el interior: Mérida, Porlamar y Coro.</p>
       </div>
       <div class="ofrecemos" id="ofrecemos"></div>
+    </div>
+
+    <div id="evaluacion">
+      <h2>Organización de la página y evaluación</h2>
+      <p class="entrada">Dónde está cada parte que se evalúa en el semestre, con su peso. Los pesos son tentativos.</p>
+      <div class="metas">
+        <div class="ficha"><h4>Soporte técnico al usuario <span class="peso">30 %</span></h4><p>Organizar la atención e identificar las habilidades blandas que necesita el soporte.</p></div>
+        <div class="ficha"><h4>Proyecto sociotecnológico <span class="peso">30 %</span></h4><p>Planificar cómo se reciben, configuran, distribuyen y atienden los equipos del convenio.</p></div>
+        <div class="ficha"><h4>Enfoque de Marco Lógico <span class="peso">40 %</span></h4><p>Armar la matriz del proyecto con sus objetivos, indicadores, medios de verificación y supuestos.</p></div>
+      </div>
+      <p id="carpeta"></p>
+      <div id="entregas"></div>
     </div>
   </div>
 </section>
@@ -752,7 +781,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <p class="entrada">Clasificación de los problemas, acuerdos de nivel de servicio, estadísticas y el marco teórico que lo sostiene.</p>
     <div class="indice" aria-label="Ir a">
       <button data-ir="s1">Clasificación</button><button data-ir="s2">Problemas futuros</button>
-      <button data-ir="s3">SLA</button><button data-ir="s4">Estadísticas</button><button data-ir="s5">Infografía ITIL, COBIT e ISO</button><button data-ir="s6">Propuesta de mesa de ayuda</button>
+      <button data-ir="s3">SLA</button><button data-ir="s4">Estadísticas</button><button data-ir="s5">Infografía ITIL, COBIT e ISO</button><button data-ir="s6">Propuesta de mesa de ayuda</button><button data-ir="m3">3.3 Autores de soporte técnico</button>
     </div>
 
     <h3 id="s1">Clasificación de los problemas actuales</h3>
@@ -834,6 +863,12 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
       <li><b>Cierre.</b> El técnico explica al usuario qué pasó y confirma que el equipo quedó funcionando.</li>
       <li><b>Encuesta y registro.</b> El usuario responde la encuesta y la solución se guarda en la base de conocimiento para el próximo caso.</li>
     </ol>
+
+    <h3 id="m3"><span class="codigo">3.3</span>Autores de Soporte Técnico</h3>
+    <div id="t-autores"></div>
+    <h4>Fases de cada procedimiento</h4>
+    <p>Cada línea es un procedimiento y se lee de izquierda a derecha.</p>
+    <div class="fases" id="fases"></div>
   </div>
 </section>
 
@@ -843,10 +878,23 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
 <section class="vista" id="v-proyecto" hidden>
   <div class="wrap">
     <h2>Proyecto</h2>
-    <p class="entrada">Qué tipo de proyecto es la renovación tecnológica de la Fundación, de qué elementos se compone y por qué es un proyecto sociotecnológico.</p>
+    <p class="entrada">Qué es un proyecto y cuáles son sus fases, qué tipo de proyecto es la renovación tecnológica de la Fundación, de qué elementos se compone y con qué tendencias y herramientas se gestiona.</p>
     <div class="indice" aria-label="Ir a">
-      <button data-ir="p1">1.1 Clasificación del Proyecto</button><button data-ir="p2">1.2 Manuscritos Individuales</button><button data-ir="p3">1.3 Elementos del Proyecto</button><button data-ir="p4">Plan para los equipos</button>
+      <button data-ir="p0">Concepto y fases</button><button data-ir="p1">1.1 Clasificación del Proyecto</button><button data-ir="p2">1.2 Manuscritos Individuales</button><button data-ir="p3">1.3 Elementos del Proyecto</button><button data-ir="p4">Plan para los equipos</button><button data-ir="m1">3.1 Tendencias</button><button data-ir="m2">3.2 Herramientas de gestión</button>
     </div>
+
+    <h3 id="p0">Concepto de proyecto y fases de un proyecto</h3>
+    <div class="concepto">
+      <div class="ficha concepto-def">
+        <h4>¿Qué es un proyecto?</h4>
+        <p>Para el PMI es “un esfuerzo temporal que se lleva a cabo para crear un producto, servicio o resultado único”. La lectura de la UNETI agrega que se hace “dentro de los límites de un presupuesto y de un periodo de tiempo dados” (Armao y Urbina, 2021).</p>
+      </div>
+      <div class="concepto-rasgos" id="rasgos"></div>
+    </div>
+    <h4>Fases del proyecto aplicadas a la Fundación</h4>
+    <p>El ciclo de vida que propone el PMI, con lo que pasa en cada fase del proyecto de la Fundación. El monitoreo y control acompaña a la ejecución de principio a fin.</p>
+    <ol class="fases-pmi" id="fases-pmi"></ol>
+    <div class="nota" id="nota-fases"></div>
 
     <h3 id="p1"><span class="codigo">1.1</span>Clasificación del Proyecto</h3>
     <p>La lectura de la UNETI define el proyecto como “un plan o esquema que consiste en una serie de pasos o actividades a ejecutar de manera estructurada, con el fin de producir determinados bienes o servicios, capaces de satisfacer necesidades o resolver problemas, dentro de los límites de un presupuesto y de un periodo de tiempo dados” (Armao y Urbina, 2021). Su clasificación es “flexible y no excluyente”: un mismo proyecto puede ubicarse en más de una clase. Por eso el caso se revisa criterio por criterio.</p>
@@ -885,6 +933,14 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <div id="t-decision"></div>
     <div class="nota" id="nota-convenio"></div>
 
+    <h3 id="m1"><span class="codigo">3.1</span>Tendencias en Gestión de Proyectos</h3>
+    <p>Cinco tendencias con sus etapas de ejecución y cómo se usarían en la renovación tecnológica de la Fundación.</p>
+    <div id="t-tendencias"></div>
+
+    <h3 id="m2"><span class="codigo">3.2</span>Herramientas de Gestión de Proyectos</h3>
+    <div id="t-gestion"></div>
+
+
     <h3>Referencias</h3>
     <ul class="flujo" id="referencias-proyecto"></ul>
   </div>
@@ -902,32 +958,6 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
     <h3 id="c1"><span class="codigo">2.1</span>Catálogo de Herramientas</h3>
     <p>Cada fila toma un problema actual o futuro identificado en la Sesión didáctica 1 y explica cómo lo resuelve la herramienta. El nombre de la herramienta abre su sitio oficial o su documentación. Respaldo: ITIL 4 (gestión de servicios), COBIT (gestión de activos) e ISO/IEC 20000.</p>
     <div id="t-catalogo"></div>
-  </div>
-</section>
-
-<!-- ============================================================
-     VISTA 7 · MARCO TEÓRICO
-     ============================================================ -->
-<section class="vista" id="v-marco" hidden>
-  <div class="wrap">
-    <h2>Marco teórico</h2>
-    <p class="entrada">Tendencias para gestionar el proyecto, software para llevarlo y autores que ordenan el trabajo de soporte técnico.</p>
-    <div class="indice" aria-label="Ir a">
-      <button data-ir="m1">3.1 Tendencias</button><button data-ir="m2">3.2 Herramientas de gestión</button><button data-ir="m3">3.3 Autores de soporte técnico</button>
-    </div>
-
-    <h3 id="m1"><span class="codigo">3.1</span>Tendencias en Gestión de Proyectos</h3>
-    <p>Cinco tendencias con sus etapas de ejecución y cómo se usarían en la renovación tecnológica de la Fundación.</p>
-    <div id="t-tendencias"></div>
-
-    <h3 id="m2"><span class="codigo">3.2</span>Herramientas de Gestión de Proyectos</h3>
-    <div id="t-gestion"></div>
-
-    <h3 id="m3"><span class="codigo">3.3</span>Autores de Soporte Técnico</h3>
-    <div id="t-autores"></div>
-    <h4>Fases de cada procedimiento</h4>
-    <p>Cada línea es un procedimiento y se lee de izquierda a derecha.</p>
-    <div class="fases" id="fases"></div>
   </div>
 </section>
 
@@ -1046,22 +1076,44 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
 </section>
 
 <!-- ============================================================
-     VISTA 8 · ENTREGAS (enlaces al Drive)
+     VISTA 9 · PODCAST
      ============================================================ -->
-<section class="vista" id="v-entregas" hidden>
+<section class="vista" id="v-podcast" hidden>
   <div class="wrap">
-    <h2>Entregas y evaluación</h2>
-    <p class="entrada">Dónde está cada parte que se evalúa en el semestre, con su peso y los enlaces al Drive. Los pesos son tentativos.</p>
-    <h3>Metas del semestre</h3>
-    <div class="metas">
-      <div class="ficha"><h4>Soporte técnico al usuario <span class="peso">30 %</span></h4><p>Organizar la atención e identificar las habilidades blandas que necesita el equipo.</p></div>
-      <div class="ficha"><h4>Proyecto sociotecnológico <span class="peso">30 %</span></h4><p>Planificar cómo se reciben, configuran, distribuyen y atienden los equipos del convenio.</p></div>
-      <div class="ficha"><h4>Enfoque de Marco Lógico <span class="peso">40 %</span></h4><p>Armar la matriz del proyecto con sus objetivos, indicadores, medios de verificación y supuestos, y definir cómo se mantiene después de la entrega.</p></div>
+    <h2>Podcast</h2>
+    <p class="entrada">Los episodios de Conexión 360. Las tres sesiones forman una sola conversación: cada una retoma la última frase de la anterior.</p>
+    <div class="podcasts" id="podcasts"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISTA 10 · ESPECIFICACIONES TÉCNICAS
+     ============================================================ -->
+<section class="vista" id="v-especificaciones" hidden>
+  <div class="wrap">
+    <h2>Especificaciones técnicas</h2>
+    <p class="entrada">Qué características deben tener los equipos, el servidor, la red y la imagen estándar del proyecto, y con qué está hecha esta página.</p>
+    <div class="indice" aria-label="Ir a">
+      <button data-ir="x1">Equipos nuevos</button><button data-ir="x2">Repotenciación</button><button data-ir="x3">Servidor</button>
+      <button data-ir="x4">Imagen estándar</button><button data-ir="x5">Red</button><button data-ir="x6">Kit del técnico</button><button data-ir="x7">Esta página web</button>
     </div>
-    <p id="carpeta"></p>
-    <div id="entregas"></div>
-    <h3>Equipo</h3>
-    <div id="t-equipo"></div>
+    <h3 id="x1">Equipos nuevos del convenio (mínimo)</h3>
+    <p>Lo que la Fundación le pide a la empresa aliada para cada uno de los 14 equipos. Cumple los requisitos de Windows 11.</p>
+    <div id="t-spec-equipo"></div>
+    <h3 id="x2">Repotenciación de 8 equipos</h3>
+    <div id="t-spec-repot"></div>
+    <h3 id="x3">Servidor del proyecto (sede Caracas)</h3>
+    <div id="t-spec-servidor"></div>
+    <h3 id="x4">Imagen estándar de los equipos</h3>
+    <p>Se prepara una vez y se copia con Clonezilla a cada equipo, para que todos queden configurados igual.</p>
+    <div id="t-spec-imagen"></div>
+    <h3 id="x5">Red y puertos</h3>
+    <div id="t-spec-red"></div>
+    <h3 id="x6">Kit de herramientas del técnico</h3>
+    <div class="ofrecemos" id="kit"></div>
+    <h3 id="x7">Esta página web</h3>
+    <div id="t-spec-web"></div>
+    <p>Los requerimientos funcionales y no funcionales de la mesa de ayuda están en la pestaña <a href="#eml/e12">EML, Diseño y arquitectura</a>.</p>
   </div>
 </section>
 
@@ -1092,7 +1144,7 @@ footer.pie{background:var(--hero-bg); color:var(--hero-ink); border-top:4px soli
    ===================================================================== */
 
 /* Pestañas que todavía no se muestran (se activan quitándolas de esta lista). */
-const PESTANAS_OCULTAS = ['habilidades', 'soporte', 'proyecto', 'portafolio', 'marco', 'eml', 'entregas'];
+const PESTANAS_OCULTAS = ['habilidades', 'soporte', 'proyecto', 'portafolio', 'eml', 'podcast', 'especificaciones'];
 
 /* Fotos de Wikimedia Commons (licencias libres). Se muestran con su crédito en el pie de página. */
 const FOTOS = {
@@ -1243,7 +1295,7 @@ const MODULOS = [
     partes: [
       { nombre: 'Parte I. Proyecto', peso: 10, enPagina: 'proyecto', url: '' },
       { nombre: 'Parte II. Portafolio digital', peso: 12, enPagina: 'portafolio', url: '' },
-      { nombre: 'Parte III. Marco teórico', peso: 8, enPagina: 'marco', url: '' } ],
+      { nombre: 'Parte III. Marco teórico', peso: 8, enPagina: 'proyecto', url: '' } ],
     evidencias: [
       { tipo: 'Manuscrito 1.2 de Alfonzo Rojas', url: '' },
       { tipo: 'Manuscrito 1.3, Elementos del Proyecto', url: '' },
@@ -1254,7 +1306,7 @@ const MODULOS = [
       { nombre: 'Página web', peso: 8, enPagina: 'eml', url: '' },
       { nombre: 'Presentación final', peso: 12, enPagina: '', url: '' },
       { nombre: 'Informe final', peso: 12, enPagina: '', url: '' },
-      { nombre: 'Podcast final', peso: 8, enPagina: '', url: '' } ],
+      { nombre: 'Podcast final', peso: 8, enPagina: 'podcast', url: '' } ],
     evidencias: [] }
 ];
 
@@ -1749,6 +1801,83 @@ const AUTORES = [
    'Cada tres meses se revisa el SLA: se fija la meta, se trabaja, se miden los tickets en Looker Studio y se ajustan los tiempos o el proceso.', 'var(--ok)']
 ];
 
+
+
+/* Episodios del podcast. Peguen el enlace del Drive en url. */
+const PODCASTS = [
+  { episodio: 'Sesión didáctica 1', titulo: 'Habilidades y soporte técnico', resumen: 'Qué son las habilidades técnicas y blandas, cuáles necesita el caso y cómo se clasifican y priorizan las fallas.', url: 'https://drive.google.com/file/d/1UmzV13jcxPP-Nw97M3vpMuoYXKy1pmkv/view?usp=drivesdk' },
+  { episodio: 'Sesión didáctica 2', titulo: 'Proyecto y portafolio digital', resumen: 'El diagnóstico convertido en proyecto: clasificación, elementos, fases y catálogo de herramientas.', url: '' },
+  { episodio: 'Sesión didáctica 3', titulo: 'Enfoque de Marco Lógico', resumen: 'Árboles de problemas y objetivos, alternativas, Matriz de Marco Lógico, factibilidad y cierre.', url: '' },
+  { episodio: 'Módulo 3', titulo: 'Podcast final', resumen: 'Presentación final del proyecto completo.', url: '' }
+];
+
+const RASGOS_PROYECTO = [
+  ['Temporal', 'Tiene inicio y fin: doce semanas, desde la preparación hasta el cierre.'],
+  ['Único', 'Su resultado es uno solo: las cuatro sedes con equipos renovados y un soporte organizado.'],
+  ['Triple restricción', 'Alcance (4 sedes y 40 equipos), tiempo (12 semanas) y costo (unos 1.310 dólares de la Fundación).']
+];
+const FASES_PMI = [
+  ['Inicio', 'Objetivos, interesados y presupuesto inicial', 'Diagnóstico de los 40 equipos, convenio firmado y aprobación de la Presidencia. Lectura UNETI: diagnóstico.'],
+  ['Planificación', 'Alcance, cronograma, recursos y riesgos', 'Árboles de problemas y objetivos, MML, presupuesto y Gantt de 12 semanas. Semanas 1 y 2: inventario, GLPI y SLA.'],
+  ['Ejecución', 'Hacer el trabajo y coordinar al equipo', 'Semanas 3 a 10: recibir, configurar, reparar, repotenciar y entregar los equipos sede por sede.'],
+  ['Monitoreo y control', 'Seguimiento, métricas y cambios', 'Todo el proyecto: reporte semanal a la Presidencia, indicadores de GLPI y control de cambios.', true],
+  ['Cierre', 'Aceptación, lecciones aprendidas y liberación', 'Semanas 11 y 12: capacitación de enlaces, baja de equipos viejos, evaluación y reporte final. Lectura UNETI: evaluación.']
+];
+const NOTA_FASES = '<p><b>Enfoque elegido: híbrido.</b> La planificación es predictiva (fases y fechas fijas del Gantt, como en cascada) porque depende de las entregas del convenio. El trabajo diario se lleva en un tablero Kanban (por hacer, en curso, hecho), con la revisión semanal típica de las metodologías ágiles.</p>';
+
+const SPEC_EQUIPO = [
+  ['Procesador', 'Intel Core i5 de 8.ª generación o AMD Ryzen 5 2000, o superior', 'Requisito de Windows 11'],
+  ['Memoria RAM', '8 GB DDR4 (ampliable a 16 GB)', 'Ofimática, navegador y sistema de reservas a la vez'],
+  ['Almacenamiento', 'SSD de 256 GB', 'Arranque rápido y menos fallas que un disco mecánico'],
+  ['Seguridad', 'TPM 2.0 y arranque seguro (Secure Boot)', 'Requisito de Windows 11 y cifrado del disco'],
+  ['Red', 'Ethernet Gigabit y Wi-Fi 5', 'Conexión a la red local de cada sede'],
+  ['Sistema operativo', 'Windows 11 Pro con licencia incluida', 'Permite unirse a un dominio y usar Windows LAPS'],
+  ['Monitor y periféricos', 'Monitor de 21,5 pulgadas, teclado y mouse', 'Puesto completo listo para usar'],
+  ['Garantía', '1 año como mínimo, con atención en las cuatro sedes', 'Debe quedar escrita en el convenio']
+];
+const SPEC_REPOT = [
+  ['Disco SSD SATA de 240 GB', '6', 'Equipos lentos por disco mecánico'],
+  ['Módulo de memoria de 4 GB', '2', 'Equipos con 4 GB que se quedan sin memoria']
+];
+const SPEC_SERVIDOR = [
+  ['Equipo', 'Mini PC con 16 GB de RAM y SSD de 512 GB', 'Bajo consumo; funciona todo el día'],
+  ['Sistema operativo', 'Ubuntu Server LTS', 'Libre y con soporte de largo plazo'],
+  ['Mesa de ayuda e inventario', 'GLPI con base de datos MariaDB, en HTTPS', 'Tickets, SLA, inventario y encuestas'],
+  ['Acceso remoto', 'Servidor propio de RustDesk', 'Las conexiones no pasan por servidores externos'],
+  ['Respaldos', 'UrBackup y disco externo de 2 TB', 'Copia diaria de GLPI y semanal de los equipos'],
+  ['Base de conocimiento', 'BookStack', 'Guías para los enlaces locales'],
+  ['Energía', 'UPS (respaldo de energía)', 'Evita apagados bruscos durante un corte']
+];
+const SPEC_IMAGEN = [
+  ['Sistema', 'Windows 11 Pro actualizado'],
+  ['Cuentas', 'Usuario estándar para el trabajador; contraseña de administrador distinta por equipo con Windows LAPS'],
+  ['Programas', 'LibreOffice, navegador web, lector de PDF y el sistema de reservas de la Fundación'],
+  ['Agentes', 'GLPI Agent (inventario automático) y cliente de RustDesk'],
+  ['Seguridad', 'Microsoft Defender activo y actualizaciones automáticas'],
+  ['Nombre del equipo', 'Mismo código del inventario, por ejemplo RA-CCS-005']
+];
+const SPEC_RED = [
+  ['Red local de cada sede', 'Cableado y switch; un punto de red por puesto'],
+  ['Internet', 'Servicio en las cuatro sedes; el servidor en Caracas tiene dirección fija o dominio dinámico'],
+  ['GLPI', 'Puerto 443 (HTTPS)'],
+  ['RustDesk', 'Puertos TCP 21115 a 21119 y UDP 21116'],
+  ['Respaldo de conexión', 'Datos móviles en cada sucursal para emergencias']
+];
+const KIT = [
+  ['Destornilladores de precisión y pulsera antiestática', 'Abrir equipos sin dañar componentes'],
+  ['Pasta térmica y aire comprimido', 'Mantenimiento preventivo'],
+  ['Multímetro y probador de fuentes', 'Diagnosticar fallas de energía'],
+  ['Memorias USB de arranque', 'Clonezilla, ShredOS y el instalador de Windows'],
+  ['Adaptador SATA a USB', 'Respaldar el disco de un equipo que no enciende'],
+  ['Probador de cable de red', 'Revisar puntos de red en las sedes']
+];
+const SPEC_WEB = [
+  ['Lenguajes', 'HTML5, CSS y JavaScript, sin frameworks'],
+  ['Publicación', 'GitHub Pages, desde el repositorio VexxLy/proyecto-sociotecnologico-web-conexion-360'],
+  ['Datos', 'Dentro del propio archivo: tablas, inventario y cifras se calculan al abrir la página'],
+  ['Diseño', 'Adaptable a teléfono y computadora, con modo claro y oscuro'],
+  ['Imágenes', 'Fotos de Wikimedia Commons con sus créditos en el pie de página']
+];
 
 /* =====================================================================
    Marco Lógico (EML): datos de la pestaña
@@ -2280,9 +2409,8 @@ document.getElementById('entregas').innerHTML = MODULOS.map((m, i) =>
 ).join('');
 MODULOS.forEach((m, i) => tabla('mod-' + i, ['Parte', 'Peso', 'Dónde está'], m.partes.map(p => [p.nombre, p.peso + ' %',
   p.url ? enlace(p.url, 'Abrir en Drive') :
-  p.enPagina && !PESTANAS_OCULTAS.includes(p.enPagina) ? '<a href="#' + p.enPagina + '">' + (p.enPagina === 'caso' ? 'Esta página' : 'Pestaña ' + document.querySelector('nav.vistas a[href="#' + p.enPagina + '"]').textContent) + '</a>' :
-  '<span class="pendiente">Próximas sesiones</span>'])));
-tabla('t-equipo', ['Autor', 'Proyecto'], EQUIPO.integrantes.map(p => [oPend(p.nombre), EQUIPO.nombre]));
+  p.enPagina && !PESTANAS_OCULTAS.includes(p.enPagina) ? '<a href="#' + p.enPagina + '">' + (p.enPagina === 'caso' ? 'Inicio' : 'Pestaña ' + document.querySelector('nav.vistas a[href="#' + p.enPagina + '"]').textContent) + '</a>' :
+  '<span class="pendiente">Pendiente</span>'])));
 
 // Sesión didáctica 2: Proyecto
 const lista = pasos => '<ol class="etapas">' + pasos.map(x => '<li>' + x + '</li>').join('') + '</ol>';
@@ -2298,6 +2426,24 @@ document.getElementById('manuscritos').innerHTML = MANUSCRITOS.map(m =>
 tabla('t-elementos', ['Elemento', '¿Qué es?', '¿Cómo se aplica al caso de la Fundación?', 'Dominio del PMBOK 7'], ELEMENTOS);
 document.getElementById('manuscrito-elementos').innerHTML = '<b>Manuscrito 1.3:</b> ' + enlace(MANUSCRITO_ELEMENTOS, 'Ver manuscrito');
 
+
+// Concepto y fases del proyecto
+document.getElementById('rasgos').innerHTML = RASGOS_PROYECTO.map(r => '<div class="ficha"><div><h4>' + r[0] + '</h4><p>' + r[1] + '</p></div></div>').join('');
+document.getElementById('fases-pmi').innerHTML = FASES_PMI.map(f => '<li' + (f[3] ? ' class="continua"' : '') + '><b>' + f[0] + '</b><small>' + f[1] + '</small>' + f[2] + '</li>').join('');
+document.getElementById('nota-fases').innerHTML = NOTA_FASES;
+
+// Podcast
+document.getElementById('podcasts').innerHTML = PODCASTS.map(p => '<div class="ficha"><span class="ep">' + p.episodio + '</span><h4>' + p.titulo + '</h4><p>' + p.resumen + '</p><p>' +
+  (p.url ? '<a class="pf-boton" href="' + p.url + '" target="_blank" rel="noopener">Escuchar</a>' : '<span class="pendiente">Pendiente</span>') + '</p></div>').join('');
+
+// Especificaciones técnicas
+tabla('t-spec-equipo', ['Componente', 'Especificación mínima', 'Por qué'], SPEC_EQUIPO);
+tabla('t-spec-repot', ['Pieza', 'Cantidad', 'Para qué equipos'], SPEC_REPOT);
+tabla('t-spec-servidor', ['Elemento', 'Especificación', 'Para qué'], SPEC_SERVIDOR);
+tabla('t-spec-imagen', ['Elemento', 'Configuración'], SPEC_IMAGEN);
+tabla('t-spec-red', ['Elemento', 'Especificación'], SPEC_RED);
+document.getElementById('kit').innerHTML = KIT.map(k => '<div class="ficha"><h4>' + k[0] + '</h4><p>' + k[1] + '</p></div>').join('');
+tabla('t-spec-web', ['Elemento', 'Detalle'], SPEC_WEB);
 
 // Marco Lógico (EML)
 document.getElementById('eml-diag').textContent = 'La Fundación Rutas del Araguaney es una fundación pública de turismo social. Tiene ' +
@@ -2403,7 +2549,7 @@ document.getElementById('fases').innerHTML = AUTORES.map(a =>
   document.getElementById('pie-uni').textContent = I.universidad;
   document.getElementById('pie-equipo').textContent = 'Caso de estudio de ' + EQUIPO.nombre + ': ' + EQUIPO.lema.toLowerCase() + '.';
   document.getElementById('pie-programa').textContent = I.programa + '. ' + I.unidad + ', ' + I.trayecto + '.' + (extra.length ? ' ' + extra.join('. ') + '.' : '');
-  document.getElementById('pie-autores').innerHTML = '<b>Autores:</b> ' + EQUIPO.integrantes.map(p =>
+  document.getElementById('pie-autores').innerHTML = '<b>' + (EQUIPO.integrantes.length > 1 ? 'Autores' : 'Autor') + ':</b> ' + EQUIPO.integrantes.map(p =>
     p.nombre + (CEDULAS[p.nombre] ? ' (C.I. ' + CEDULAS[p.nombre] + ')' : '')).join(' y ') + '.';
   document.getElementById('pie-caso').textContent = 'Fundación Rutas del Araguaney. Sedes en Caracas, Mérida, Porlamar y Coro.';
 }
@@ -2412,8 +2558,9 @@ document.getElementById('creditos').innerHTML = Object.keys(FOTOS).map(k =>
   '<li>' + FOTOS[k].uso + ': <a href="https://commons.wikimedia.org/wiki/File:' + nombreCommons(k) + '" target="_blank" rel="noopener">' + FOTOS[k].archivo + '</a>, Wikimedia Commons (autor y licencia en el enlace)</li>').join('');
 
 // Navegación entre secciones
-const VISTAS = ['caso', 'empresa', 'diagnostico', 'habilidades', 'soporte', 'proyecto', 'portafolio', 'marco', 'eml', 'entregas'];
+const VISTAS = ['caso', 'empresa', 'diagnostico', 'habilidades', 'soporte', 'proyecto', 'portafolio', 'eml', 'podcast', 'especificaciones'];
 document.querySelectorAll('nav.vistas a').forEach(a => { if (PESTANAS_OCULTAS.includes(a.getAttribute('href').slice(1))) a.hidden = true; });
+if (PESTANAS_OCULTAS.length) document.getElementById('evaluacion').hidden = true;
 document.querySelectorAll('main a[href^="#"]').forEach(a => {
   if (PESTANAS_OCULTAS.includes(a.getAttribute('href').slice(1).split('/')[0])) a.replaceWith(document.createTextNode(a.textContent));
 });
